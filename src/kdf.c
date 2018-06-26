@@ -7,6 +7,7 @@ It base on EVP_KDF in OpenSSL v3.
 @usage
   kdf = require('openssl').kdf
 */
+#if !defined(LUA_OPENSSL_TINY)
 #include "auxiliar.h"
 #include "lua.h"
 #include "openssl.h"
@@ -645,3 +646,5 @@ luaopen_kdf(lua_State *L)
 
   return 1;
 }
+
+#endif /* LUA_OPENSSL_TINY */

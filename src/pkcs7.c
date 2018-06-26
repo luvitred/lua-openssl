@@ -6,6 +6,7 @@ IETF RFC 2315, and not currently parse CMS as described in IETF RFC 2630.
 @usage
   pkcs7 = require('openssl').pkcs7
 */
+#if !defined(LUA_OPENSSL_TINY)
 #include <openssl/pkcs7.h>
 
 #include "openssl.h"
@@ -661,3 +662,5 @@ luaopen_pkcs7(lua_State *L)
   auxiliar_enumerate(L, -1, pkcs7_const);
   return 1;
 }
+
+#endif /* LUA_OPENSSL_TINY */

@@ -81,16 +81,10 @@ int luaopen_cipher(lua_State *L);
 int luaopen_bn(lua_State *L);
 int luaopen_pkey(lua_State *L);
 int luaopen_x509(lua_State *L);
-int luaopen_pkcs7(lua_State *L);
-int luaopen_pkcs12(lua_State *L);
 int luaopen_bio(lua_State *L);
 int luaopen_asn1(lua_State *L);
-
-int luaopen_ts(lua_State *L);
 int luaopen_x509_req(lua_State *L);
 int luaopen_x509_crl(lua_State *L);
-int luaopen_ocsp(lua_State *L);
-int luaopen_cms(lua_State *L);
 int luaopen_ssl(lua_State *L);
 int luaopen_ec(lua_State *L);
 int luaopen_group(lua_State *L);
@@ -98,12 +92,20 @@ int luaopen_point(lua_State *L);
 int luaopen_rsa(lua_State *L);
 int luaopen_dsa(lua_State *L);
 int luaopen_dh(lua_State *L);
+
+#ifndef LUA_OPENSSL_TINY
+int luaopen_pkcs7(lua_State *L);
+int luaopen_pkcs12(lua_State *L);
+int luaopen_ts(lua_State *L);
+int luaopen_ocsp(lua_State *L);
+int luaopen_cms(lua_State *L);
 #if (OPENSSL_VERSION_NUMBER >= 0x30000000L) && !defined(LIBRESSL_VERSION_NUMBER)
 int luaopen_mac(lua_State *L);
 int luaopen_param(lua_State *L);
 int luaopen_provider(lua_State *L);
 #endif
 int luaopen_kdf(lua_State *L);
+#endif
 int luaopen_srp(lua_State *L);
 
 #endif

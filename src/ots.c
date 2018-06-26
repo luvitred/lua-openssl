@@ -7,6 +7,7 @@ is to provide long term proof of the existence of a certain datum before a parti
 @usage
   ts = require'openssl'.ts
 */
+#if !defined(LUA_OPENSSL_TINY)
 #include "openssl.h"
 #include "private.h"
 
@@ -1845,3 +1846,5 @@ luaopen_ts(lua_State *L)
 #endif
   return 1;
 }
+
+#endif /* LUA_OPENSSL_TINY */

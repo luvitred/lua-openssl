@@ -12,6 +12,7 @@ Generate, sign, process OCSP request and response.
 @usage
   ocsp = require'openssl'.ocsp
 */
+#if !defined(LUA_OPENSSL_TINY)
 
 #include "openssl/ocsp.h"
 
@@ -995,3 +996,5 @@ luaopen_ocsp(lua_State *L)
 
   return 1;
 }
+
+#endif /* LUA_OPENSSL_TINY */
