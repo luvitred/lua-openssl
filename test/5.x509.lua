@@ -25,6 +25,13 @@ function TestX509:testX509()
   assert(type(t) == "string")
 end
 
+function TestX509:testNumericSerial()
+  local cert = x509.new(12345)
+  lu.assertEquals(tostring(cert:serial(false)), "12345")
+  assert(cert:serial(777))
+  lu.assertEquals(tostring(cert:serial(false)), "777")
+end
+
 function TestX509:testNew()
   local ca = helper.get_ca()
   local cert, pkey = helper.sign(self.dn)
