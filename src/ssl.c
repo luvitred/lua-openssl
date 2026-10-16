@@ -321,7 +321,7 @@ openssl_ssl_ctx_use(lua_State *L)
 /***
 add client ca cert and option extra chain cert
 @function add
-@tparam openssl.x509 clientca
+@tparam[opt] openssl.x509 clientca, nil to add only the extra chain certs
 @tparam[opt] table extra_chain_cert_array
 @treturn boolean result
 */
@@ -329,15 +329,15 @@ static int
 openssl_ssl_ctx_add(lua_State *L)
 {
   SSL_CTX *ctx = CHECK_OBJECT(1, SSL_CTX, "openssl.ssl_ctx");
-  X509    *x = CHECK_OBJECT(2, X509, "openssl.x509");
-  int      ret = SSL_CTX_add_client_CA(ctx, x);
-  if (ret == 1 && !lua_isnone(L, 3)) {
+  X509    *x = lua_isnoneornil(L, 2) ? NULL : CHECK_OBJECT(2, X509, "openssl.x509");
+  int      ret = x ? SSL_CTX_add_client_CA(ctx, x) : 1;
+  if (ret == 1 && !lua_isnoneornil(L, 3)) {
     size_t i;
     luaL_checktable(L, 3);
 
     for (i = 1; ret == 1 && i <= lua_rawlen(L, 3); i++) {
       lua_rawgeti(L, 3, i);
-      x = CHECK_OBJECT(2, X509, "openssl.x509");
+      x = CHECK_OBJECT(-1, X509, "openssl.x509");
       lua_pop(L, 1);
       X509_up_ref(x);
       ret = SSL_CTX_add_extra_chain_cert(ctx, x);
