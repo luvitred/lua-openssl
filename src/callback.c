@@ -31,9 +31,16 @@ verify_cb(int preverify_ok, X509_STORE_CTX *xctx, lua_State *L, SSL *ssl, SSL_CT
   X509 *current = X509_STORE_CTX_get_current_cert(xctx);
 
   if (L) {
+    /* The context may use the main state while a coroutine runs the handshake. */
+    if (!lua_checkstack(L, LUA_MINSTACK)) {
+      X509_STORE_CTX_set_error(xctx, X509_V_ERR_OUT_OF_MEM);
+      return 0;
+    }
+
     /* get verify_cert state */
     openssl_valueget(L, ssl, "verify_cert");
     if (lua_isnil(L, -1)) {
+      lua_pop(L, 1);
       lua_newtable(L);
       openssl_valueset(L, ssl, "verify_cert");
       openssl_valueget(L, ssl, "verify_cert");
@@ -68,6 +75,7 @@ verify_cb(int preverify_ok, X509_STORE_CTX *xctx, lua_State *L, SSL *ssl, SSL_CT
         luaL_error(L, lua_tostring(L, -1));
     } else {
       int always_continue, verify_depth;
+      lua_pop(L, 1); /* discard the missing or non-function callback */
       openssl_valueget(L, ctx, "verify_cb_flags");
       /*
       int verify_depth;
