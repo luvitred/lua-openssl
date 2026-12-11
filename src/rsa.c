@@ -33,7 +33,7 @@ RSA key generation, encryption, decryption, signing and signature verification.
  * The current implementation is safe, well-tested, and maintains compatibility
  * across OpenSSL 1.1.x and 3.x versions.
  */
-#if defined(__GNUC__) || defined(__clang__)
+#if defined(__clang__) || (defined(__GNUC__) && (__GNUC__ * 100 + __GNUC_MINOR__) >= 406)
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wdeprecated-declarations"
 #endif
@@ -687,7 +687,7 @@ luaopen_rsa(lua_State *L)
   return 1;
 }
 
-#if defined(__GNUC__) || defined(__clang__)
+#if defined(__clang__) || (defined(__GNUC__) && (__GNUC__ * 100 + __GNUC_MINOR__) >= 406)
 #pragma GCC diagnostic pop
 #endif
 

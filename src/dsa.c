@@ -66,12 +66,12 @@ EVP_PKEY* openssl_new_pkey_dsa_with(const BIGNUM *p,
 static int openssl_dsa_free(lua_State *L)
 {
   DSA *dsa = CHECK_OBJECT(1, DSA, "openssl.dsa");
-#if defined(__GNUC__) || defined(__clang__)
+#if defined(__clang__) || (defined(__GNUC__) && (__GNUC__ * 100 + __GNUC_MINOR__) >= 406)
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wdeprecated-declarations"
 #endif
   DSA_free(dsa);
-#if defined(__GNUC__) || defined(__clang__)
+#if defined(__clang__) || (defined(__GNUC__) && (__GNUC__ * 100 + __GNUC_MINOR__) >= 406)
 #pragma GCC diagnostic pop
 #endif
   return 0;
@@ -88,7 +88,7 @@ static int openssl_dsa_parse(lua_State *L)
   DSA          *dsa = CHECK_OBJECT(1, DSA, "openssl.dsa");
   lua_newtable(L);
 
-#if defined(__GNUC__) || defined(__clang__)
+#if defined(__clang__) || (defined(__GNUC__) && (__GNUC__ * 100 + __GNUC_MINOR__) >= 406)
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wdeprecated-declarations"
 #endif
@@ -97,7 +97,7 @@ static int openssl_dsa_parse(lua_State *L)
 
   DSA_get0_pqg(dsa, &p, &q, &g);
   DSA_get0_key(dsa, &pub, &pri);
-#if defined(__GNUC__) || defined(__clang__)
+#if defined(__clang__) || (defined(__GNUC__) && (__GNUC__ * 100 + __GNUC_MINOR__) >= 406)
 #pragma GCC diagnostic pop
 #endif
 
@@ -121,7 +121,7 @@ openssl_dsa_set_engine(lua_State *L)
 #ifndef OPENSSL_NO_ENGINE
   DSA              *dsa = CHECK_OBJECT(1, DSA, "openssl.dsa");
   ENGINE           *e = CHECK_OBJECT(2, ENGINE, "openssl.engine");
-#if defined(__GNUC__) || defined(__clang__)
+#if defined(__clang__) || (defined(__GNUC__) && (__GNUC__ * 100 + __GNUC_MINOR__) >= 406)
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wdeprecated-declarations"
 #endif
@@ -130,7 +130,7 @@ openssl_dsa_set_engine(lua_State *L)
     int r = DSA_set_method(dsa, m);
     return openssl_pushresult(L, r);
   }
-#if defined(__GNUC__) || defined(__clang__)
+#if defined(__clang__) || (defined(__GNUC__) && (__GNUC__ * 100 + __GNUC_MINOR__) >= 406)
 #pragma GCC diagnostic pop
 #endif
 #endif
@@ -220,12 +220,12 @@ openssl_dsa_generate_key(lua_State *L)
 
   if (ret == 1 && pkey) {
     /* Extract DSA from EVP_PKEY for compatibility with Lua API */
-#if defined(__GNUC__) || defined(__clang__)
+#if defined(__clang__) || (defined(__GNUC__) && (__GNUC__ * 100 + __GNUC_MINOR__) >= 406)
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wdeprecated-declarations"
 #endif
     dsa = EVP_PKEY_get1_DSA(pkey);
-#if defined(__GNUC__) || defined(__clang__)
+#if defined(__clang__) || (defined(__GNUC__) && (__GNUC__ * 100 + __GNUC_MINOR__) >= 406)
 #pragma GCC diagnostic pop
 #endif
 

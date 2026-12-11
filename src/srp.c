@@ -16,7 +16,7 @@ Provide srp_gn as lua object.
 /* Suppress deprecation warnings for SRP functions in OpenSSL 3.0+
  * The SRP module is marked deprecated but remains functional.
  * We continue to use it to maintain backward compatibility. */
-#if defined(__GNUC__) || defined(__clang__)
+#if defined(__clang__) || (defined(__GNUC__) && (__GNUC__ * 100 + __GNUC_MINOR__) >= 406)
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wdeprecated-declarations"
 #endif
@@ -300,7 +300,7 @@ luaopen_srp(lua_State *L)
   return 1;
 }
 
-#if defined(__GNUC__) || defined(__clang__)
+#if defined(__clang__) || (defined(__GNUC__) && (__GNUC__ * 100 + __GNUC_MINOR__) >= 406)
 #pragma GCC diagnostic pop
 #endif
 

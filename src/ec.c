@@ -148,7 +148,7 @@ EVP_PKEY* openssl_new_pkey_ec_with(const EC_GROUP *group,
 /* Suppress deprecation warnings for EC_KEY accessor functions that are part of the module's API.
  * The core cryptographic operations (ECDSA sign/verify, ECDH) have been migrated to EVP APIs.
  * These accessors are needed for the Lua API and object lifecycle management. */
-#if defined(__GNUC__) || defined(__clang__)
+#if defined(__clang__) || (defined(__GNUC__) && (__GNUC__ * 100 + __GNUC_MINOR__) >= 406)
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wdeprecated-declarations"
 #endif
@@ -158,7 +158,7 @@ EVP_PKEY* openssl_new_pkey_ec_with(const EC_GROUP *group,
 #include "group.c"
 #include "point.c"
 
-#if defined(__GNUC__) || defined(__clang__)
+#if defined(__clang__) || (defined(__GNUC__) && (__GNUC__ * 100 + __GNUC_MINOR__) >= 406)
 #pragma GCC diagnostic pop
 #endif
 
@@ -173,7 +173,7 @@ ec_key_to_evp_pkey(EC_KEY *ec)
 
   /* Suppress deprecation warning for EVP_PKEY_set1_EC_KEY (deprecated in OpenSSL 3.0).
    * This function is necessary for compatibility with EC_KEY-based operations. */
-#if defined(__GNUC__) || defined(__clang__)
+#if defined(__clang__) || (defined(__GNUC__) && (__GNUC__ * 100 + __GNUC_MINOR__) >= 406)
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wdeprecated-declarations"
 #endif
@@ -181,7 +181,7 @@ ec_key_to_evp_pkey(EC_KEY *ec)
     EVP_PKEY_free(pkey);
     return NULL;
   }
-#if defined(__GNUC__) || defined(__clang__)
+#if defined(__clang__) || (defined(__GNUC__) && (__GNUC__ * 100 + __GNUC_MINOR__) >= 406)
 #pragma GCC diagnostic pop
 #endif
 
@@ -526,12 +526,12 @@ static int
 openssl_key_free(lua_State *L)
 {
   EC_KEY *p = CHECK_OBJECT(1, EC_KEY, "openssl.ec_key");
-#if defined(__GNUC__) || defined(__clang__)
+#if defined(__clang__) || (defined(__GNUC__) && (__GNUC__ * 100 + __GNUC_MINOR__) >= 406)
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wdeprecated-declarations"
 #endif
   EC_KEY_free(p);
-#if defined(__GNUC__) || defined(__clang__)
+#if defined(__clang__) || (defined(__GNUC__) && (__GNUC__ * 100 + __GNUC_MINOR__) >= 406)
 #pragma GCC diagnostic pop
 #endif
   return 0;
@@ -552,7 +552,7 @@ openssl_key_parse(lua_State *L)
   const EC_GROUP *group;
   const BIGNUM   *priv;
 
-#if defined(__GNUC__) || defined(__clang__)
+#if defined(__clang__) || (defined(__GNUC__) && (__GNUC__ * 100 + __GNUC_MINOR__) >= 406)
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wdeprecated-declarations"
 #endif
@@ -566,7 +566,7 @@ openssl_key_parse(lua_State *L)
   AUXILIAR_SET(L, -1, "conv_form", EC_KEY_get_conv_form(ec), integer);
   AUXILIAR_SET(L, -1, "curve_name", EC_GROUP_get_curve_name(group), integer);
 
-#if defined(__GNUC__) || defined(__clang__)
+#if defined(__clang__) || (defined(__GNUC__) && (__GNUC__ * 100 + __GNUC_MINOR__) >= 406)
 #pragma GCC diagnostic pop
 #endif
 
@@ -721,7 +721,7 @@ openssl_ecdsa_set_method(lua_State *L)
     return openssl_pushresult(L, r);
   }
 #else
-#if defined(__GNUC__) || defined(__clang__)
+#if defined(__clang__) || (defined(__GNUC__) && (__GNUC__ * 100 + __GNUC_MINOR__) >= 406)
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wdeprecated-declarations"
 #endif
@@ -730,7 +730,7 @@ openssl_ecdsa_set_method(lua_State *L)
   if (m) {
     int r = EC_KEY_set_method(ec, m);
 
-#if defined(__GNUC__) || defined(__clang__)
+#if defined(__clang__) || (defined(__GNUC__) && (__GNUC__ * 100 + __GNUC_MINOR__) >= 406)
 #pragma GCC diagnostic pop
 #endif
 
@@ -752,12 +752,12 @@ static int
 openssl_key_check_key(lua_State *L)
 {
   EC_KEY *ec = CHECK_OBJECT(1, EC_KEY, "openssl.ec_key");
-#if defined(__GNUC__) || defined(__clang__)
+#if defined(__clang__) || (defined(__GNUC__) && (__GNUC__ * 100 + __GNUC_MINOR__) >= 406)
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wdeprecated-declarations"
 #endif
   lua_pushboolean(L, EC_KEY_check_key(ec));
-#if defined(__GNUC__) || defined(__clang__)
+#if defined(__clang__) || (defined(__GNUC__) && (__GNUC__ * 100 + __GNUC_MINOR__) >= 406)
 #pragma GCC diagnostic pop
 #endif
   return 1;
@@ -775,14 +775,14 @@ openssl_key_export(lua_State *L)
   unsigned char *der = NULL;
   int            len;
 
-#if defined(__GNUC__) || defined(__clang__)
+#if defined(__clang__) || (defined(__GNUC__) && (__GNUC__ * 100 + __GNUC_MINOR__) >= 406)
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wdeprecated-declarations"
 #endif
 
   len = i2d_ECPrivateKey(ec, &der);
 
-#if defined(__GNUC__) || defined(__clang__)
+#if defined(__clang__) || (defined(__GNUC__) && (__GNUC__ * 100 + __GNUC_MINOR__) >= 406)
 #pragma GCC diagnostic pop
 #endif
 
@@ -806,7 +806,7 @@ openssl_key_group(lua_State *L)
 {
   EC_KEY *ec = CHECK_OBJECT(1, EC_KEY, "openssl.ec_key");
 
-#if defined(__GNUC__) || defined(__clang__)
+#if defined(__clang__) || (defined(__GNUC__) && (__GNUC__ * 100 + __GNUC_MINOR__) >= 406)
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wdeprecated-declarations"
 #endif
@@ -822,7 +822,7 @@ openssl_key_group(lua_State *L)
 
     PUSH_OBJECT(g, "openssl.ec_group");
 
-#if defined(__GNUC__) || defined(__clang__)
+#if defined(__clang__) || (defined(__GNUC__) && (__GNUC__ * 100 + __GNUC_MINOR__) >= 406)
 #pragma GCC diagnostic pop
 #endif
 
@@ -843,14 +843,14 @@ openssl_key_read(lua_State *L)
   const unsigned char *der = (const unsigned char *)luaL_checklstring(L, 1, &len);
   EC_KEY              *ec;
 
-#if defined(__GNUC__) || defined(__clang__)
+#if defined(__clang__) || (defined(__GNUC__) && (__GNUC__ * 100 + __GNUC_MINOR__) >= 406)
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wdeprecated-declarations"
 #endif
 
   ec = d2i_ECPrivateKey(NULL, &der, len);
 
-#if defined(__GNUC__) || defined(__clang__)
+#if defined(__clang__) || (defined(__GNUC__) && (__GNUC__ * 100 + __GNUC_MINOR__) >= 406)
 #pragma GCC diagnostic pop
 #endif
 
@@ -875,7 +875,7 @@ openssl_key_conv_form(lua_State *L)
   EC_KEY                 *ec = CHECK_OBJECT(1, EC_KEY, "openssl.ec_key");
   point_conversion_form_t cform;
 
-#if defined(__GNUC__) || defined(__clang__)
+#if defined(__clang__) || (defined(__GNUC__) && (__GNUC__ * 100 + __GNUC_MINOR__) >= 406)
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wdeprecated-declarations"
 #endif
@@ -883,7 +883,7 @@ openssl_key_conv_form(lua_State *L)
   if (lua_isnone(L, 2)) {
     cform = EC_KEY_get_conv_form(ec);
 
-#if defined(__GNUC__) || defined(__clang__)
+#if defined(__clang__) || (defined(__GNUC__) && (__GNUC__ * 100 + __GNUC_MINOR__) >= 406)
 #pragma GCC diagnostic pop
 #endif
 
@@ -895,14 +895,14 @@ openssl_key_conv_form(lua_State *L)
   else
     cform = openssl_to_point_conversion_form(L, 2, NULL);
 
-#if defined(__GNUC__) || defined(__clang__)
+#if defined(__clang__) || (defined(__GNUC__) && (__GNUC__ * 100 + __GNUC_MINOR__) >= 406)
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wdeprecated-declarations"
 #endif
 
   EC_KEY_set_conv_form(ec, cform);
 
-#if defined(__GNUC__) || defined(__clang__)
+#if defined(__clang__) || (defined(__GNUC__) && (__GNUC__ * 100 + __GNUC_MINOR__) >= 406)
 #pragma GCC diagnostic pop
 #endif
 
@@ -924,7 +924,7 @@ openssl_key_enc_flags(lua_State *L)
   EC_KEY      *ec = CHECK_OBJECT(1, EC_KEY, "openssl.ec_key");
   unsigned int flags;
 
-#if defined(__GNUC__) || defined(__clang__)
+#if defined(__clang__) || (defined(__GNUC__) && (__GNUC__ * 100 + __GNUC_MINOR__) >= 406)
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wdeprecated-declarations"
 #endif
@@ -932,7 +932,7 @@ openssl_key_enc_flags(lua_State *L)
   if (lua_isnone(L, 2)) {
     flags = EC_KEY_get_enc_flags(ec);
 
-#if defined(__GNUC__) || defined(__clang__)
+#if defined(__clang__) || (defined(__GNUC__) && (__GNUC__ * 100 + __GNUC_MINOR__) >= 406)
 #pragma GCC diagnostic pop
 #endif
 
@@ -944,14 +944,14 @@ openssl_key_enc_flags(lua_State *L)
   else
     flags = openssl_to_group_asn1_flag(L, 2, NULL);
 
-#if defined(__GNUC__) || defined(__clang__)
+#if defined(__clang__) || (defined(__GNUC__) && (__GNUC__ * 100 + __GNUC_MINOR__) >= 406)
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wdeprecated-declarations"
 #endif
 
   EC_KEY_set_enc_flags(ec, flags);
 
-#if defined(__GNUC__) || defined(__clang__)
+#if defined(__clang__) || (defined(__GNUC__) && (__GNUC__ * 100 + __GNUC_MINOR__) >= 406)
 #pragma GCC diagnostic pop
 #endif
 

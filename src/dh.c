@@ -64,7 +64,7 @@ EVP_PKEY* openssl_new_pkey_dh_with(const BIGNUM *p,
 
 /* Suppress deprecation warnings for DH_free which is unavoidable
  * since we manage DH objects for Lua interface compatibility */
-#if defined(__GNUC__) || defined(__clang__)
+#if defined(__clang__) || (defined(__GNUC__) && (__GNUC__ * 100 + __GNUC_MINOR__) >= 406)
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wdeprecated-declarations"
 #endif
@@ -79,7 +79,7 @@ static int openssl_dh_free(lua_State *L)
   return 0;
 };
 
-#if defined(__GNUC__) || defined(__clang__)
+#if defined(__clang__) || (defined(__GNUC__) && (__GNUC__ * 100 + __GNUC_MINOR__) >= 406)
 #pragma GCC diagnostic pop
 #endif
 
@@ -102,14 +102,14 @@ static int openssl_dh_parse(lua_State *L)
   /* Create EVP_PKEY from DH to use new APIs */
   pkey = EVP_PKEY_new();
 
-#if defined(__GNUC__) || defined(__clang__)
+#if defined(__clang__) || (defined(__GNUC__) && (__GNUC__ * 100 + __GNUC_MINOR__) >= 406)
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wdeprecated-declarations"
 #endif
 
   if (pkey && EVP_PKEY_set1_DH(pkey, dh) == 1) {
 
-#if defined(__GNUC__) || defined(__clang__)
+#if defined(__clang__) || (defined(__GNUC__) && (__GNUC__ * 100 + __GNUC_MINOR__) >= 406)
 #pragma GCC diagnostic pop
 #endif
 
@@ -196,7 +196,7 @@ static int openssl_dh_check(lua_State *L)
   EVP_PKEY     *pkey = NULL;
   EVP_PKEY_CTX *ctx = NULL;
 
-#if defined(__GNUC__) || defined(__clang__)
+#if defined(__clang__) || (defined(__GNUC__) && (__GNUC__ * 100 + __GNUC_MINOR__) >= 406)
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wdeprecated-declarations"
 #endif
@@ -234,7 +234,7 @@ static int openssl_dh_check(lua_State *L)
     }
   }
 
-#if defined(__GNUC__) || defined(__clang__)
+#if defined(__clang__) || (defined(__GNUC__) && (__GNUC__ * 100 + __GNUC_MINOR__) >= 406)
 #pragma GCC diagnostic pop
 #endif
 
@@ -309,12 +309,12 @@ openssl_dh_generate_parameters(lua_State *L)
 
   if (ret == 1 && pkey) {
     /* Extract DH from EVP_PKEY for compatibility with Lua API */
-#if defined(__GNUC__) || defined(__clang__)
+#if defined(__clang__) || (defined(__GNUC__) && (__GNUC__ * 100 + __GNUC_MINOR__) >= 406)
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wdeprecated-declarations"
 #endif
     dh = EVP_PKEY_get1_DH(pkey);
-#if defined(__GNUC__) || defined(__clang__)
+#if defined(__clang__) || (defined(__GNUC__) && (__GNUC__ * 100 + __GNUC_MINOR__) >= 406)
 #pragma GCC diagnostic pop
 #endif
 
@@ -360,7 +360,7 @@ openssl_dh_generate_key(lua_State *L)
   EVP_PKEY_CTX *kctx = NULL;
   EVP_PKEY     *pkey = NULL;
 
-#if defined(__GNUC__) || defined(__clang__)
+#if defined(__clang__) || (defined(__GNUC__) && (__GNUC__ * 100 + __GNUC_MINOR__) >= 406)
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wdeprecated-declarations"
 #endif
@@ -372,7 +372,7 @@ openssl_dh_generate_key(lua_State *L)
     return openssl_pushresult(L, 0);
   }
 
-#if defined(__GNUC__) || defined(__clang__)
+#if defined(__clang__) || (defined(__GNUC__) && (__GNUC__ * 100 + __GNUC_MINOR__) >= 406)
 #pragma GCC diagnostic pop
 #endif
 
@@ -397,12 +397,12 @@ openssl_dh_generate_key(lua_State *L)
 
   if (ret == 1 && pkey) {
     /* Extract DH from EVP_PKEY for compatibility with Lua API */
-#if defined(__GNUC__) || defined(__clang__)
+#if defined(__clang__) || (defined(__GNUC__) && (__GNUC__ * 100 + __GNUC_MINOR__) >= 406)
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wdeprecated-declarations"
 #endif
     dh = EVP_PKEY_get1_DH(pkey);
-#if defined(__GNUC__) || defined(__clang__)
+#if defined(__clang__) || (defined(__GNUC__) && (__GNUC__ * 100 + __GNUC_MINOR__) >= 406)
 #pragma GCC diagnostic pop
 #endif
 

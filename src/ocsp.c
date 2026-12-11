@@ -104,7 +104,7 @@ openssl_ocsp_request_read(lua_State *L)
   BIO *bio = load_bio_object(L, 1);
   int  pem = lua_gettop(L) > 1 ? auxiliar_checkboolean(L, 2) : 0;
 
-#if defined(__GNUC__)
+#if defined(__clang__) || (defined(__GNUC__) && (__GNUC__ * 100 + __GNUC_MINOR__) >= 406)
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wincompatible-pointer-types"
 #endif
@@ -116,7 +116,7 @@ openssl_ocsp_request_read(lua_State *L)
   OCSP_REQUEST *req
     = pem ? PEM_read_bio_OCSP_REQUEST(bio, NULL, NULL) : d2i_OCSP_REQUEST_bio(bio, NULL);
 
-#if defined(__GNUC__)
+#if defined(__clang__) || (defined(__GNUC__) && (__GNUC__ * 100 + __GNUC_MINOR__) >= 406)
 #pragma GCC diagnostic pop
 #endif
 
@@ -147,7 +147,7 @@ openssl_ocsp_response_read(lua_State *L)
   int  pem = lua_gettop(L) > 1 ? auxiliar_checkboolean(L, 2) : 0;
   int  ret = 0;
 
-#if defined(__GNUC__)
+#if defined(__clang__) || (defined(__GNUC__) && (__GNUC__ * 100 + __GNUC_MINOR__) >= 406)
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wincompatible-pointer-types"
 #endif
@@ -159,7 +159,7 @@ openssl_ocsp_response_read(lua_State *L)
   OCSP_RESPONSE *res
     = pem ? PEM_read_bio_OCSP_RESPONSE(bio, NULL, NULL) : d2i_OCSP_RESPONSE_bio(bio, NULL);
 
-#if defined(__GNUC__)
+#if defined(__clang__) || (defined(__GNUC__) && (__GNUC__ * 100 + __GNUC_MINOR__) >= 406)
 #pragma GCC diagnostic pop
 #endif
 

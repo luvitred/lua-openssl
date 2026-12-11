@@ -29,7 +29,7 @@ or alternative software implementations of cryptographic operations.
  * The ENGINE API is deprecated in favor of the Provider API, but we continue
  * to use it to maintain backward compatibility. The module may be migrated
  * to the Provider API in a future major version. */
-#if defined(__GNUC__) || defined(__clang__)
+#if defined(__clang__) || (defined(__GNUC__) && (__GNUC__ * 100 + __GNUC_MINOR__) >= 406)
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wdeprecated-declarations"
 #endif
@@ -603,7 +603,7 @@ openssl_register_engine(lua_State *L)
   return 0;
 }
 
-#if defined(__GNUC__) || defined(__clang__)
+#if defined(__clang__) || (defined(__GNUC__) && (__GNUC__ * 100 + __GNUC_MINOR__) >= 406)
 #pragma GCC diagnostic pop
 #endif
 
